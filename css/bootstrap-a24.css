@@ -1,0 +1,103 @@
+/* =========================================
+   BOOTSTRAP 5.3: SOLO EN pages/peliculas.html
+   ========================================= */
+.pagina-bootstrap .tarjeta-bs {
+  overflow: hidden;
+  color: var(--texto);
+  background: var(--fondo-secundario);
+  border: 1px solid var(--borde);
+  border-radius: 0;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  transition: transform .3s ease, border-color .3s ease;
+}
+.pagina-bootstrap .tarjeta-bs:hover {
+  transform: translateY(-5px);
+  border-color: var(--amarillo);
+}
+.pagina-bootstrap .card-img-top {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 0;
+}
+.pagina-bootstrap .card-body {
+  padding: 22px;
+}
+.pagina-bootstrap .card-title {
+  margin: 0 0 12px;
+  color: var(--texto);
+  font-size: 25px;
+  font-weight: 700;
+}
+.pagina-bootstrap .card-text {
+  margin-bottom: 22px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+.pagina-bootstrap .btn-primary {
+  color: var(--fondo);
+  background: var(--amarillo);
+  border-color: var(--amarillo);
+  border-radius: 0;
+  font-weight: 700;
+}
+.pagina-bootstrap .btn-primary:hover {
+  color: var(--fondo);
+  background: #f0d45a;
+  border-color: #f0d45a;
+}
+.pagina-bootstrap .btn-outline-light,
+.pagina-bootstrap .btn-outline-secondary {
+  border-radius: 0;
+}
+.pagina-bootstrap .tabla-bs {
+  --bs-table-color: var(--texto);
+  --bs-table-bg: var(--fondo-secundario);
+  --bs-table-striped-color: var(--texto);
+  --bs-table-striped-bg: #191c26;
+  --bs-table-hover-color: var(--texto);
+  --bs-table-hover-bg: #242735;
+  --bs-table-border-color: rgba(255,255,255,.12);
+  margin-bottom: 0;
+}
+.pagina-bootstrap .tabla-bs caption {
+  color: var(--texto-suave);
+  padding: 12px 0;
+}
+.pagina-bootstrap .tabla-bs thead th {
+  color: var(--amarillo);
+  background: #191c26;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.pagina-bootstrap .tabla-bs th,
+.pagina-bootstrap .tabla-bs td {
+  padding: 15px 18px;
+}
+.pagina-bootstrap .tabla-bs tbody th {
+  color: var(--texto);
+}
+.pagina-bootstrap .btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .bxslider li,
+  .bxslider li img {
+    height: 280px;
+  }
+  .slider-leyenda {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+  }
+  .slider-leyenda span {
+    font-size: 12px;
+  }
+  .pagina-bootstrap .card-img-top {
+    height: 390px;
+  }
+}

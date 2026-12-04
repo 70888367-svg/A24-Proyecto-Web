@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre el universo cinematográfico de A24, sus películas destacadas y su manera diferente de contar historias.">
+  <title>A24 | Cine distinto</title>
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.2.15/jquery.bxslider.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/jquery-slider.css">
+</head>
+<body>
+  <!-- Encabezado y menú principal -->
+  <header class="encabezado">
+    <a class="marca" href="index.html" aria-label="A24, ir al inicio">A24</a>
+    <p class="intro">Historias diferentes. Personajes memorables. Otra manera de hacer cine.</p>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="#sobre-a24">Sobre A24</a></li>
+        <li><a href="#peliculas">Películas</a></li>
+        <li><a href="#video">En movimiento</a></li>
+        <li><a href="pages/peliculas.html">Explorar</a></li>
+        <li><a href="pages/contacto.html">Reservas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Portada editorial -->
+    <section class="hero" aria-labelledby="titulo-portada">
+      <div class="hero-texto">
+        <p class="sobrelinea">ESTUDIO CINEMATOGRÁFICO · DESDE 2012</p>
+        <h1 id="titulo-portada">El cine que<br><span>se queda contigo.</span></h1>
+        <p>Un universo de historias audaces, imágenes inolvidables y emociones que no siempre tienen respuestas fáciles.</p>
+        <a class="boton" href="#peliculas">Descubrir películas <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-imagen">
+        <img src="media/fondo.png" alt="Imagen atmosférica que representa el universo visual del cine independiente" fetchpriority="high">
+        <span class="imagen-etiqueta">UNA MIRADA DIFERENTE</span>
+      </div>
+      <p class="hero-numero" aria-hidden="true">A / 24</p>
+    </section>
+
+    <!-- Presentación de la compañía -->
+    <section class="bloque sobre" id="sobre-a24">
+      <div class="numero-seccion">01 / CONTEXTO</div>
+      <div class="sobre-contenido">
+        <h2>Sobre <span>A24</span></h2>
+        <div>
+          <p><strong>A24</strong> es una compañía de entretenimiento conocida por sus películas y propuestas cinematográficas originales. Su catálogo reúne voces autorales, géneros diversos y estilos visuales reconocibles.</p>
+          <p class="frase">El cine también puede ser diferente.</p>
+          <p>Desde su fundación en <mark>2012</mark>, se ha asociado con proyectos que buscan contar historias desde perspectivas poco convencionales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo: cada article presenta una película independiente -->
+    <section class="bloque catalogo" id="peliculas">
+      <div class="cabecera-seccion">
+        <div><div class="numero-seccion">02 / SELECCIÓN</div><h2>Historias que <span>permanecen.</span></h2></div>
+        <p>Una selección de mundos distintos, unidos por una mirada singular.</p>
+      </div>
+      <div class="peliculas">
+        <article class="tarjeta-pelicula">
+          <a class="poster-enlace" href="pages/peliculas.html#moonlight" aria-label="Leer sobre Moonlight">
+            <img src="media/moonlight.jpg" alt="Póster de la película Moonlight" loading="lazy">
+            <span class="poster-indice">01</span>
+          </a>
+          <div class="tarjeta-info"><div><h3>Moonlight</h3><p>Identidad · Drama</p></div><span class="flecha" aria-hidden="true">↗</span></div>
+        </article>
+        <article class="tarjeta-pelicula">
+          <a class="poster-enlace" href="pages/peliculas.html#hereditary" aria-label="Leer sobre Hereditary">
+            <img src="media/hereditary.jpg.webp" alt="Póster de la película Hereditary" loading="lazy">
+            <span class="poster-indice">02</span>
+          </a>
+          <div class="tarjeta-info"><div><h3>Hereditary</h3><p>Terror · Familia</p></div><span class="flecha" aria-hidden="true">↗</span></div>
+        </article>
+        <article class="tarjeta-pelicula">
+          <a class="poster-enlace" href="pages/peliculas.html#midsommar" aria-label="Leer sobre Midsommar">
+            <img src="media/midsommar.jpg.webp" alt="Póster de la película Midsommar" loading="lazy">
+            <span class="poster-indice">03</span>
+          </a>
+          <div class="tarjeta-info"><div><h3>Midsommar</h3><p>Folk horror · Duelo</p></div><span class="flecha" aria-hidden="true">↗</span></div>
+        </article>
+      </div>
+      <!-- Plugin jQuery bxSlider: carrusel de películas destacadas -->
+      <div class="slider-destacadas">
+        <p class="sobrelinea">CARRUSEL DESTACADO · BXSLIDER</p>
+        <ul class="bxslider">
+          <li>
+            <img src="media/moonlight.jpg" alt="Imagen de Moonlight">
+            <div class="slider-leyenda"><strong>Moonlight</strong><span>Una historia sobre identidad y crecimiento.</span></div>
+          </li>
+          <li>
+            <img src="media/hereditary.jpg.webp" alt="Imagen de Hereditary">
+            <div class="slider-leyenda"><strong>Hereditary</strong><span>El terror también habita en la familia.</span></div>
+          </li>
+          <li>
+            <img src="media/midsommar.jpg.webp" alt="Imagen de Midsommar">
+            <div class="slider-leyenda"><strong>Midsommar</strong><span>Una celebración visual inquietante.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <a class="enlace-texto" href="pages/peliculas.html">Ver la selección completa <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Video local: añade un MP4 menor de 10 MB en media/trailer.mp4 -->
+    <section class="bloque video-bloque" id="video">
+      <div class="numero-seccion">03 / EN MOVIMIENTO</div>
+      <div class="video-intro">
+        <h2>Una historia también<br><span>se cuenta en imágenes.</span></h2>
+        <p>Este espacio está preparado para un tráiler o una pieza audiovisual relacionada con el cine.</p>
+      </div>
+      <div class="video-marco">
+        <video controls preload="metadata" poster="media/fondo.png">
+          <source src="media/trailer.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video. Usa un navegador compatible con MP4.
+        </video>
+        <p class="nota-video">Coloca tu archivo <code>trailer.mp4</code> en la carpeta <code>media</code>. Debe pesar menos de 10 MB.</p>
+      </div>
+    </section>
+
+    <aside class="cita">
+      <p class="sobrelinea">UNA NOTA SOBRE EL CINE</p>
+      <blockquote>“A veces, una película no te da respuestas: te deja mirando la pregunta.”</blockquote>
+      <p>Historias que siguen contigo después de los créditos.</p>
+    </aside>
+  </main>
+
+  <!-- Pie de página y enlace externo seguro -->
+  <footer class="pie">
+    <a class="marca marca-pie" href="#top">A24</a>
+    <p>Proyecto académico · Diseño web · 2026</p>
+    <a href="https://a24films.com/" target="_blank" rel="noopener noreferrer">Sitio oficial de A24 ↗</a>
+  </footer>
+  <!-- Elemento fijo para volver al inicio -->
+  <a class="volver-arriba" href="#top" aria-label="Volver al inicio">↑</a>
+
+  <!-- jQuery se carga antes que el plugin bxSlider -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.2.15/jquery.bxslider.min.js"></script>
+  <script src="js/jquery-plugin.js"></script>
+</body>
+</html>

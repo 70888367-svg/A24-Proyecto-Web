@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="es" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta las próximas funciones y reserva tu experiencia cinematográfica A24.">
+  <title>Eventos y reservas | A24</title>
+  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+  <!-- Encabezado y navegación -->
+  <header class="encabezado">
+    <a class="marca" href="../index.html" aria-label="A24, ir al inicio">A24</a>
+    <p class="intro">El cine también se vive en comunidad.</p>
+
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../index.html#sobre-a24">Sobre A24</a></li>
+        <li><a href="../index.html#peliculas">Películas</a></li>
+        <li><a href="../index.html#video">En movimiento</a></li>
+        <li><a href="peliculas.html">Explorar</a></li>
+        <li><a href="contacto.html" aria-current="page">Reservas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Portada de eventos -->
+    <section class="reserva-hero">
+      <div class="reserva-hero-texto">
+        <p class="sobrelinea">A24 PRESENTA · EXPERIENCIA CINEMATOGRÁFICA</p>
+
+        <h1>El cine se vive<br><span>en comunidad.</span></h1>
+
+        <p>
+          Descubre nuestras funciones especiales, explora nuevas historias
+          y reserva tu lugar para disfrutar del universo cinematográfico A24.
+        </p>
+
+        <a class="boton" href="#reservar">
+          Reservar una función ↘
+        </a>
+      </div>
+
+      <!-- Gráfico SVG decorativo -->
+      <div class="reserva-grafico">
+        <svg viewBox="0 0 300 300" role="img" aria-labelledby="titulo-svg">
+          <title id="titulo-svg">Gráfico decorativo de una película cinematográfica</title>
+          <circle cx="150" cy="150" r="115" fill="none" stroke="#d8b52a" stroke-width="1"/>
+          <circle cx="150" cy="150" r="85" fill="none" stroke="#d8b52a" stroke-width="1" stroke-dasharray="5 7"/>
+          <path d="M120 95 L205 150 L120 205 Z" fill="#d8b52a"/>
+          <circle cx="150" cy="150" r="135" fill="none" stroke="#b9b8b2" stroke-width="1" opacity=".4"/>
+        </svg>
+        <p>UNA EXPERIENCIA<br>FUERA DE LO COMÚN</p>
+      </div>
+    </section>
+
+    <!-- Cartelera de funciones -->
+    <section class="bloque" id="cartelera">
+
+      <div class="numero-seccion">01 / PRÓXIMAS FUNCIONES</div>
+
+      <div class="cabecera-seccion">
+        <div>
+          <h2>Historias para<br><span>ver en pantalla.</span></h2>
+        </div>
+        <p>
+          Consulta nuestra cartelera especial y elige la función
+          que quieras disfrutar.
+        </p>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table class="tabla-funciones">
+          <caption>Cartelera especial A24 — Horarios y precios referenciales</caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Película</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Horario</th>
+              <th scope="col">Precio</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Moonlight</th>
+              <td>Viernes</td>
+              <td>6:00 p. m.</td>
+              <td>S/ 18.00</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Hereditary</th>
+              <td>Sábado</td>
+              <td>7:30 p. m.</td>
+              <td>S/ 20.00</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Midsommar</th>
+              <td>Domingo</td>
+              <td>5:00 p. m.</td>
+              <td>S/ 18.00</td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td colspan="4">
+                Precios y horarios ficticios para fines académicos.
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- Formulario de reservas -->
+    <section class="bloque" id="reservar">
+
+      <div class="numero-seccion">02 / RESERVA TU LUGAR</div>
+
+      <div class="cabecera-seccion">
+        <h2>Tu próxima historia<br><span>comienza aquí.</span></h2>
+        <p>Completa tus datos para solicitar una reserva.</p>
+      </div>
+
+      <div class="reserva-layout">
+
+        <div class="reserva-info">
+          <p class="sobrelinea">UNA INVITACIÓN AL CINE</p>
+          <h3>Una película puede cambiar tu manera de mirar.</h3>
+          <p>
+            Elige tu película favorita, selecciona una fecha
+            y déjanos tus datos para solicitar tu lugar.
+          </p>
+
+          <div class="reserva-detalle">
+            <span>01</span>
+            <p>Selecciona tu función.</p>
+          </div>
+
+          <div class="reserva-detalle">
+            <span>02</span>
+            <p>Completa tus datos.</p>
+          </div>
+
+          <div class="reserva-detalle">
+            <span>03</span>
+            <p>Envía tu solicitud.</p>
+          </div>
+        </div>
+
+        <form class="formulario" action="#" method="get">
+
+          <fieldset>
+            <legend>Datos de tu reserva</legend>
+
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Escribe tu nombre"
+                minlength="3"
+                maxlength="60"
+                required>
+            </div>
+
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                required>
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Número de celular</label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="999999999"
+                pattern="[0-9]{9}"
+                required>
+            </div>
+
+            <div class="campo">
+              <label for="fecha">Fecha de la función</label>
+              <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                min="2026-12-01"
+                required>
+            </div>
+
+            <div class="campo">
+              <label for="pelicula">Película que deseas ver</label>
+              <select id="pelicula" name="pelicula" required>
+                <option value="">Selecciona una película</option>
+                <option value="Moonlight">Moonlight</option>
+                <option value="Hereditary">Hereditary</option>
+                <option value="Midsommar">Midsommar</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="personas">Cantidad de entradas</label>
+              <input
+                type="number"
+                id="personas"
+                name="personas"
+                min="1"
+                max="6"
+                required>
+            </div>
+
+            <div class="campo">
+              <p class="etiqueta-campo">Tipo de función</p>
+
+              <label class="opcion">
+                <input type="radio" name="tipo" value="individual" required>
+                Individual
+              </label>
+
+              <label class="opcion">
+                <input type="radio" name="tipo" value="grupal">
+                Grupal
+              </label>
+            </div>
+
+            <div class="campo">
+              <label for="mensaje">Mensaje adicional</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="4"
+                maxlength="300"
+                placeholder="¿Tienes alguna consulta?"></textarea>
+            </div>
+
+            <div class="botones-formulario">
+              <button type="submit" class="boton-enviar">
+                Enviar solicitud ↗
+              </button>
+
+              <button type="reset" class="boton-limpiar">
+                Limpiar formulario
+              </button>
+            </div>
+
+          </fieldset>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="bloque" id="ubicacion">
+
+      <div class="numero-seccion">03 / UBICACIÓN</div>
+
+      <div class="cabecera-seccion">
+        <h2>Nos encontramos<br><span>en Lima.</span></h2>
+        <p>Consulta el mapa de referencia para conocer la ubicación.</p>
+      </div>
+
+      <div class="mapa-contenedor">
+        <iframe
+          src="https://maps.google.com/maps?q=Lima%2C%20Peru&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          title="Mapa de ubicación de referencia en Lima, Perú"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <p class="nota-video">
+        Ubicación referencial para el desarrollo académico del proyecto.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <a class="marca marca-pie" href="#top">A24</a>
+    <p>Proyecto académico · Diseño web · 2026</p>
+    <a href="https://a24films.com/" target="_blank" rel="noopener noreferrer">
+      Sitio oficial de A24 ↗
+    </a>
+  </footer>
+  <a class="volver-arriba" href="#top" aria-label="Volver al inicio">↑</a>
+
+</body>
+</html>

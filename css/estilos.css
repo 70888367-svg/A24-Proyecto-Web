@@ -1,0 +1,507 @@
+/* A24 — CINE DISTINTO
+   Estilos compartidos, estructura editorial y efectos visuales. */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {
+  --fondo: #080a11;
+  --fondo-secundario: #11141d;
+  --texto: #f5f2e9;
+  --texto-suave: #b9b8b2;
+  --amarillo: #d8b52a;
+  --borde: rgba(216,181,42,.32);
+  --ancho: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 150px; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Arial, Helvetica, sans-serif; line-height: 1.65; }
+
+/* Encabezado sticky y menú */
+.encabezado { position: sticky; top: 0; z-index: 1000; padding: 12px 5vw 10px; text-align: center; background: rgba(8,10,17,.94); border-bottom: 1px solid var(--borde); backdrop-filter: blur(12px); }
+.marca { display: inline-block; color: var(--amarillo); font-size: 34px; font-weight: 900; letter-spacing: 7px; line-height: 1.2; text-decoration: none; }
+.intro { margin: 5px auto 10px; color: var(--texto-suave); font-size: 13px; letter-spacing: .04em; }
+nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin: 8px 0 0; padding: 0; list-style: none; }
+nav a { display: inline-block; padding: 6px 4px; color: var(--texto); font-size: 12px; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid transparent; transition: color .3s ease, border-color .3s ease; }
+nav a:hover, nav a[aria-current="page"] { color: var(--amarillo); border-bottom-color: var(--amarillo); }
+nav a:active { transform: scale(.96); }
+main { width: calc(100% - 48px); max-width: var(--ancho); margin: 0 auto; }
+section[id] { scroll-margin-top: 155px; }
+
+/* Portada: posición relativa para superponer la etiqueta sobre la imagen */
+.hero { position: relative; display: grid; grid-template-columns: 1fr .9fr; gap: clamp(25px,5vw,75px); align-items: center; min-height: 560px; padding: 70px 0 80px; border-bottom: 1px solid var(--borde); }
+.hero-texto { position: relative; z-index: 2; }
+.sobrelinea, .numero-seccion { color: var(--amarillo); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.hero h1 { margin: 20px 0; font-size: clamp(44px,6.4vw,82px); line-height: .99; letter-spacing: -.055em; }
+.hero h1 span, .sobre h2 span, .cabecera-seccion h2 span, .video-intro h2 span { color: var(--amarillo); }
+.hero-texto > p:not(.sobrelinea) { max-width: 430px; color: var(--texto-suave); font-size: 16px; }
+.boton { display: inline-block; margin-top: 18px; padding: 12px 18px; border: 1px solid var(--amarillo); color: var(--amarillo); text-decoration: none; transition: color .3s ease, background-color .3s ease, transform .3s ease; }
+.boton:hover { color: var(--fondo); background: var(--amarillo); transform: translateY(-3px); }
+.hero-imagen { position: relative; min-height: 360px; overflow: hidden; background: var(--fondo-secundario); }
+.hero-imagen::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg,rgba(8,10,17,.6),transparent 60%); pointer-events: none; }
+.hero-imagen img { display: block; width: 100%; height: 420px; object-fit: cover; filter: contrast(1.08) saturate(.78); transition: filter .5s ease, transform .7s ease; }
+.hero-imagen:hover img { filter: contrast(1.12) saturate(1.08); transform: scale(1.04); }
+.imagen-etiqueta { position: absolute; z-index: 1; right: 16px; bottom: 16px; color: var(--texto); font-size: 10px; letter-spacing: .18em; }
+.hero-numero { position: absolute; right: 0; bottom: 15px; color: var(--texto-suave); font-size: 11px; letter-spacing: .2em; }
+
+/* Bloques editoriales */
+.bloque { padding: 76px 0; border-bottom: 1px solid var(--borde); }
+.sobre-contenido { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; margin-top: 25px; }
+.sobre h2, .cabecera-seccion h2, .video-intro h2 { margin: 0; font-size: clamp(34px,4.5vw,55px); line-height: 1.1; letter-spacing: -.04em; }
+.sobre-contenido p { color: var(--texto-suave); }
+.sobre-contenido strong { color: var(--texto); }
+.frase { padding-left: 18px; border-left: 2px solid var(--amarillo); color: var(--texto) !important; font-size: 22px; font-style: italic; }
+mark { padding: 1px 5px; color: var(--fondo); background: var(--amarillo); }
+
+/* Tarjetas de películas: filtros, opacidad y transformaciones */
+.cabecera-seccion { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 32px; }
+.cabecera-seccion > p { max-width: 320px; color: var(--texto-suave); font-size: 14px; }
+.peliculas { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.tarjeta-pelicula { min-width: 0; padding: 10px; background: var(--fondo-secundario); border: 1px solid rgba(255,255,255,.08); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.tarjeta-pelicula:hover { transform: translateY(-7px); border-color: var(--borde); box-shadow: 0 16px 35px rgba(0,0,0,.28); }
+.poster-enlace { position: relative; display: block; overflow: hidden; background: #1b1d24; }
+.poster-enlace img { display: block; width: 100%; aspect-ratio: 5 / 7; object-fit: cover; filter: saturate(.82); opacity: .92; transition: filter .4s ease, transform .5s ease, opacity .4s ease; }
+.poster-enlace:hover img { filter: brightness(1.12) saturate(1.08); transform: scale(1.04); opacity: 1; }
+.poster-indice { position: absolute; top: 12px; left: 12px; padding: 3px 7px; color: var(--fondo); background: var(--amarillo); font-size: 11px; font-weight: bold; }
+.tarjeta-info { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 4px 4px; }
+.tarjeta-info h3 { margin: 0; color: var(--texto); font-size: 19px; }
+.tarjeta-info p { margin: 3px 0 0; color: var(--texto-suave); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.flecha { color: var(--amarillo); font-size: 21px; }
+.enlace-texto { display: inline-block; margin-top: 28px; padding-bottom: 5px; color: var(--amarillo); text-decoration: none; border-bottom: 1px solid var(--borde); }
+.enlace-texto span { display: inline-block; transition: transform .3s ease; }
+.enlace-texto:hover span { transform: translateX(5px); }
+
+/* Video local con controles */
+.video-intro { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin: 25px 0; }
+.video-intro > p { max-width: 300px; color: var(--texto-suave); font-size: 14px; }
+.video-marco { padding: 12px; background: var(--fondo-secundario); border: 1px solid var(--borde); }
+.video-marco video { display: block; width: 100%; max-height: 560px; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.nota-video { margin: 12px 4px 2px; color: var(--texto-suave); font-size: 12px; }
+code { color: var(--amarillo); font-size: .95em; }
+
+/* Cita y pie de página */
+.cita { padding: 70px 10%; text-align: center; background: radial-gradient(ellipse at center,#191a1b 0%,var(--fondo) 72%); }
+.cita blockquote { max-width: 780px; margin: 20px auto; font-size: clamp(25px,4vw,42px); line-height: 1.25; letter-spacing: -.025em; }
+.cita > p:last-child { color: var(--texto-suave); font-size: 13px; }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; padding: 25px max(24px,calc((100% - var(--ancho))/2)); border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: 12px; }
+.marca-pie { font-size: 24px; }
+.pie p { margin: 0; }
+.pie > a:last-child { color: var(--texto); text-decoration: none; }
+.pie > a:last-child:hover { color: var(--amarillo); }
+
+/* Elemento fijo para regresar al inicio */
+.volver-arriba { position: fixed; right: 22px; bottom: 22px; z-index: 900; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: var(--fondo); background: var(--amarillo); font-size: 24px; font-weight: bold; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.35); transition: transform .3s ease, background-color .3s ease; }
+.volver-arriba:hover { transform: translateY(-4px) scale(1.05); background: #f3d65a; }
+
+/* Accesibilidad de teclado */
+a:focus-visible, video:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* Diseño adaptable para móviles */
+@media (max-width: 760px) {
+  main { width: calc(100% - 32px); }
+  .encabezado { padding-inline: 12px; }
+  nav ul { gap: 5px 14px; }
+  nav a { font-size: 10px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding: 55px 0 65px; gap: 28px; }
+  .hero-imagen, .hero-imagen img { min-height: 260px; height: 300px; }
+  .sobre-contenido { grid-template-columns: 1fr; gap: 15px; }
+  .cabecera-seccion, .video-intro { display: block; }
+  .cabecera-seccion > p, .video-intro > p { max-width: 500px; }
+  .peliculas { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .bloque { padding: 55px 0; }
+  .pie { flex-direction: column; text-align: center; padding: 25px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* =========================================
+   ACTIVIDAD 3 - EVENTOS Y RESERVAS A24
+   ========================================= */
+
+/* Tipografía y portada de reservas */
+.reserva-hero {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  grid-template-areas: "texto grafico";
+  align-items: center;
+  gap: 40px;
+  min-height: 460px;
+  padding: 65px 0;
+  border-bottom: 1px solid var(--borde);
+  background: linear-gradient(110deg, #080a11 55%, #191a1b 100%);
+}
+
+.reserva-hero-texto {
+  grid-area: texto;
+}
+
+.reserva-hero-texto h1 {
+  margin: 20px 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+
+.reserva-hero-texto h1 span {
+  color: var(--amarillo);
+}
+
+.reserva-hero-texto > p:not(.sobrelinea) {
+  max-width: 500px;
+  color: var(--texto-suave);
+}
+
+.reserva-grafico {
+  grid-area: grafico;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.reserva-grafico svg {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+}
+
+.reserva-grafico p {
+  color: var(--amarillo);
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+/* Tabla de funciones */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+}
+
+.tabla-funciones {
+  width: 100%;
+  min-width: 550px;
+  border-collapse: collapse;
+  background: var(--fondo-secundario);
+  text-align: left;
+}
+
+.tabla-funciones caption {
+  padding: 15px;
+  color: var(--amarillo);
+  text-align: left;
+  font-size: 13px;
+}
+
+.tabla-funciones th,
+.tabla-funciones td {
+  padding: 17px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.tabla-funciones thead {
+  color: var(--amarillo);
+  background: #191c26;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.tabla-funciones tbody tr:nth-child(even) {
+  background: #191c26;
+}
+
+.tabla-funciones tbody th {
+  color: var(--texto);
+}
+
+.tabla-funciones tbody td {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.tabla-funciones tfoot td {
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Grid de información y formulario */
+.reserva-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  grid-template-areas: "informacion formulario";
+  gap: 35px;
+  align-items: start;
+}
+
+.reserva-info {
+  grid-area: informacion;
+  padding: 28px;
+  background: linear-gradient(145deg, #191c26, #10121a);
+  border: 1px solid var(--borde);
+}
+
+.reserva-info h3 {
+  margin: 15px 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.reserva-info > p:not(.sobrelinea) {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.reserva-detalle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  border-top: 1px solid var(--borde);
+}
+
+.reserva-detalle span {
+  color: var(--amarillo);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.reserva-detalle p {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+/* Formulario y campos */
+.formulario {
+  grid-area: formulario;
+  min-width: 0;
+  padding: 25px;
+  background: var(--fondo-secundario);
+  border: 1px solid var(--borde);
+}
+
+.formulario fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulario legend {
+  margin-bottom: 22px;
+  color: var(--amarillo);
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.campo > label,
+.etiqueta-campo {
+  margin: 0;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campo input:not([type="radio"]),
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 2px;
+  outline: none;
+  color: var(--texto);
+  background: #080a11;
+  font: inherit;
+  font-size: 13px;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #888991;
+}
+
+.campo select option {
+  color: var(--texto);
+  background: var(--fondo-secundario);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  outline: 2px solid var(--amarillo);
+  outline-offset: 2px;
+}
+
+/* Validación de campos */
+.campo input:user-invalid,
+.campo select:user-invalid,
+.campo textarea:user-invalid {
+  border: 1px solid #e66b6b;
+}
+
+.campo input:user-valid,
+.campo select:user-valid,
+.campo textarea:user-valid {
+  border: 1px solid #75b88a;
+}
+
+.campo input:invalid:not(:placeholder-shown),
+.campo select:invalid,
+.campo textarea:invalid:not(:placeholder-shown) {
+  border-color: #e66b6b;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.opcion input {
+  accent-color: var(--amarillo);
+}
+
+.botones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.boton-enviar,
+.boton-limpiar {
+  padding: 12px 17px;
+  border: 1px solid var(--amarillo);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, transform .3s ease;
+}
+
+.boton-enviar {
+  color: var(--fondo);
+  background: var(--amarillo);
+}
+
+.boton-enviar:hover {
+  color: var(--amarillo);
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.boton-limpiar {
+  color: var(--amarillo);
+  background: transparent;
+}
+
+.boton-limpiar:hover {
+  color: var(--fondo);
+  background: var(--amarillo);
+}
+
+/* Mapa adaptable */
+.mapa-contenedor {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  background: var(--fondo-secundario);
+}
+
+.mapa-contenedor iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Ajustes para tablets */
+@media (max-width: 768px) {
+  .reserva-hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "texto"
+      "grafico";
+    gap: 15px;
+    padding: 50px 0;
+  }
+
+  .reserva-grafico svg {
+    max-width: 210px;
+  }
+
+  .reserva-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "informacion"
+      "formulario";
+  }
+
+  .reserva-info {
+    padding: 22px;
+  }
+
+  .tabla-funciones th,
+  .tabla-funciones td {
+    padding: 13px;
+  }
+}
+
+/* Ajustes para celulares */
+@media (max-width: 480px) {
+  main {
+    width: calc(100% - 28px);
+  }
+
+  .reserva-hero {
+    padding: 38px 0;
+  }
+
+  .reserva-hero-texto h1 {
+    font-size: 42px;
+  }
+
+  .reserva-grafico {
+    padding: 10px;
+  }
+
+  .reserva-grafico svg {
+    max-width: 170px;
+  }
+
+  .formulario {
+    padding: 17px;
+  }
+
+  .botones-formulario {
+    flex-direction: column;
+  }
+
+  .boton-enviar,
+  .boton-limpiar {
+    width: 100%;
+  }
+
+  .mapa-contenedor {
+    aspect-ratio: 4 / 3;
+  }
+}
