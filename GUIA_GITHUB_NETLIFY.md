@@ -98,3 +98,6 @@ Al terminar, `main` debe contener el sitio actualizado y GitHub debe mostrar las
 - jQuery se carga antes que bxSlider; el plugin se inicializa desde `js/jquery-plugin.js`.
 - Los horarios y precios de la página de reservas son datos ficticios para el ejercicio.
 - Las imágenes se guardan dentro de `media/`; las rutas HTML ya están ajustadas para esa carpeta.
+## Registro de desarrollo
+
+## Registro de desarrollo
