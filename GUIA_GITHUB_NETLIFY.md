@@ -98,3 +98,9 @@ Al terminar, `main` debe contener el sitio actualizado y GitHub debe mostrar las
 - jQuery se carga antes que bxSlider; el plugin se inicializa desde `js/jquery-plugin.js`.
 - Los horarios y precios de la página de reservas son datos ficticios para el ejercicio.
 - Las imágenes se guardan dentro de `media/`; las rutas HTML ya están ajustadas para esa carpeta.
+## Registro de Bootstrap
+
+Se preparó la rama bootstrap para desarrollar y organizar los componentes visuales responsivos del sitio web A24 utilizando Bootstrap 5.3.
+## Registro de Bootstrap
+
+Se preparó la rama bootstrap para desarrollar y organizar los componentes visuales responsivos del sitio web A24 utilizando Bootstrap 5.3.
